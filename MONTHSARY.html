@@ -1,0 +1,454 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 2nd Monthsary ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Georgia, serif;
+    background: linear-gradient(135deg, #ffe1ec, #fff0f5, #fbd5e5);
+    color: #8e3659;
+    text-align: center;
+    padding: 35px 15px;
+    overflow-x: hidden;
+}
+
+h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+    color: #c04476;
+    text-shadow: 0 0 12px #fff;
+}
+
+.subtitle {
+    margin-bottom: 25px;
+    font-size: 16px;
+    color: #a34c6c;
+}
+
+/* BOUQUET */
+
+.bouquet {
+    position: relative;
+    width: 330px;
+    height: 340px;
+    margin: 0 auto 25px;
+}
+
+.flower {
+    position: absolute;
+    width: 85px;
+    height: 85px;
+    cursor: pointer;
+    transition: 0.3s;
+    z-index: 2;
+}
+
+.flower:hover {
+    transform: scale(1.2) rotate(8deg);
+}
+
+.flower .petal {
+    position: absolute;
+    width: 32px;
+    height: 43px;
+    border-radius: 50%;
+    background: var(--flower-color);
+    left: 26px;
+    top: 2px;
+    transform-origin: center 40px;
+    box-shadow: 0 2px 8px #0002;
+}
+
+.petal:nth-child(1) { transform: rotate(0deg) translateY(-9px); }
+.petal:nth-child(2) { transform: rotate(60deg) translateY(-9px); }
+.petal:nth-child(3) { transform: rotate(120deg) translateY(-9px); }
+.petal:nth-child(4) { transform: rotate(180deg) translateY(-9px); }
+.petal:nth-child(5) { transform: rotate(240deg) translateY(-9px); }
+.petal:nth-child(6) { transform: rotate(300deg) translateY(-9px); }
+
+.center {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    background: #ffcf70;
+    border-radius: 50%;
+    top: 32px;
+    left: 31px;
+    z-index: 2;
+    border: 2px solid #fff1b8;
+}
+
+/* FLOWER POSITIONS */
+
+.f1 { top: 10px; left: 115px; --flower-color: #ff6f91; }
+.f2 { top: 65px; left: 30px; --flower-color: #ffb6c8; }
+.f3 { top: 65px; right: 30px; --flower-color: #d68bff; }
+.f4 { top: 135px; left: 80px; --flower-color: #ff8fa3; }
+.f5 { top: 135px; right: 80px; --flower-color: #ffcf70; }
+.f6 { top: 190px; left: 120px; --flower-color: #f28db5; }
+
+/* STEMS */
+
+.stems {
+    position: absolute;
+    width: 5px;
+    height: 150px;
+    background: #568b55;
+    border-radius: 10px;
+    top: 115px;
+    left: 163px;
+    transform: rotate(4deg);
+}
+
+.stems::before,
+.stems::after {
+    content: "";
+    position: absolute;
+    width: 40px;
+    height: 20px;
+    background: #72a96b;
+    border-radius: 100% 0;
+    top: 60px;
+    left: -35px;
+    transform: rotate(-30deg);
+}
+
+.stems::after {
+    left: 0;
+    top: 90px;
+    transform: rotate(30deg) scaleX(-1);
+}
+
+/* WRAPPING PAPER */
+
+.wrapper {
+    position: absolute;
+    bottom: 0;
+    left: 65px;
+    width: 200px;
+    height: 105px;
+    background: linear-gradient(135deg, #f7b8cb, #fce0e9);
+    clip-path: polygon(5% 0, 95% 0, 65% 100%, 35% 100%);
+    z-index: 1;
+}
+
+.ribbon {
+    position: absolute;
+    bottom: 50px;
+    left: 145px;
+    width: 45px;
+    height: 25px;
+    background: #bd426f;
+    border-radius: 50%;
+    z-index: 3;
+}
+
+.ribbon::before,
+.ribbon::after {
+    content: "";
+    position: absolute;
+    width: 25px;
+    height: 20px;
+    border: 5px solid #bd426f;
+    border-radius: 50%;
+    top: -4px;
+}
+
+.ribbon::before { left: -17px; }
+.ribbon::after { right: -17px; }
+
+/* MAIN LETTER */
+
+.letter {
+    max-width: 650px;
+    margin: 25px auto;
+    padding: 30px;
+    background: rgba(255,255,255,0.75);
+    border: 2px solid #f5b8cc;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px #d77c9b30;
+    line-height: 1.9;
+    text-align: left;
+}
+
+.letter h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #c04476;
+}
+
+.letter p {
+    margin-bottom: 15px;
+    font-size: 15px;
+}
+
+.signature {
+    text-align: right;
+    color: #c04476;
+    font-style: italic;
+}
+
+/* FLOWER MESSAGE POPUP */
+
+.popup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(75, 25, 48, 0.5);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 10;
+}
+
+.popup-content {
+    position: relative;
+    max-width: 380px;
+    width: 100%;
+    padding: 35px 25px;
+    background: #fff5f8;
+    border: 3px solid #f3b4ca;
+    border-radius: 22px;
+    box-shadow: 0 0 30px #ffb6cf;
+    animation: appear 0.3s ease;
+}
+
+.popup-content h2 {
+    color: #c04476;
+    margin-bottom: 15px;
+}
+
+.popup-content p {
+    line-height: 1.8;
+    font-size: 16px;
+}
+
+.close {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    font-size: 25px;
+    cursor: pointer;
+    color: #c04476;
+}
+
+@keyframes appear {
+    from {
+        transform: scale(0.7);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.hint {
+    color: #a34c6c;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+footer {
+    margin-top: 30px;
+    color: #b04c73;
+    font-size: 13px;
+}
+
+@media(max-width: 480px) {
+    h1 { font-size: 29px; }
+    .bouquet { transform: scale(0.9); margin-bottom: 0; }
+    .letter { padding: 22px; }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Happy 2nd Monthsary, My Baby! ❤️</h1>
+<p class="subtitle">A little bouquet filled with my love for you 💐</p>
+
+<div class="bouquet">
+
+    <div class="stems"></div>
+    <div class="wrapper"></div>
+    <div class="ribbon"></div>
+
+    <div class="flower f1" onclick="showMessage(0)">
+        <span class="petal"></span><span class="petal"></span>
+        <span class="petal"></span><span class="petal"></span>
+        <span class="petal"></span><span class="petal"></span>
+        <span class="center"></span>
+    </div>
+
+    <div class="flower f2" onclick="showMessage(1)">
+        <span class="petal"></span><span class="petal"></span>
+        <span class="petal"></span><span class="petal"></span>
+        <span class="petal"></span><span class="petal"></span>
+        <span class="center"></span>
+    </div>
+
+    <div class="flower f3" onclick="showMessage(2)">
+        <span class="petal"></span><span class="petal"></span>
+        <span class="petal"></span><span class="petal"></span>
+        <span class="petal"></span><span class="petal"></span>
+        <span class="center"></span>
+    </div>
+
+    <div class="flower f4" onclick="showMessage(3)">
+        <span class="petal"></span><span class="petal"></span>
+        <span class="petal"></span><span class="petal"></span>
+        <span class="petal"></span><span class="petal"></span>
+        <span class="center"></span>
+    </div>
+
+    <div class="flower f5" onclick="showMessage(4)">
+        <span class="petal"></span><span class="petal"></span>
+        <span class="petal"></span><span class="petal"></span>
+        <span class="petal"></span><span class="petal"></span>
+        <span class="center"></span>
+    </div>
+
+    <div class="flower f6" onclick="showMessage(5)">
+        <span class="petal"></span><span class="petal"></span>
+        <span class="petal"></span><span class="petal"></span>
+        <span class="petal"></span><span class="petal"></span>
+        <span class="center"></span>
+    </div>
+
+</div>
+
+<p class="hint">♡ Click each flower to discover its little message ♡</p>
+
+<!-- MAIN LETTER -->
+
+<div class="letter">
+
+    <h2>Happy 2nd Monthsary Baby ko💌</h2>
+
+    <p>To my Baby,</p>
+
+    <p>
+        Happy 2nd Monthsary, my Baby! ❤️
+        Another month has passed, and I'm still thankful
+        that I get to share these moments with you.
+        I may not always find the perfect words to express
+        how much you mean to me, pero lagi mo pong tandaan na 
+        sobrang mahal kita. I am grateful for every laugh, sa lahat ng 
+        moment na meron tayo.
+    </p>
+
+    <p>
+        Thank you for being part of my life, for making
+        ordinary days more meaningful, and for giving me
+        reasons to smile. I know na hindi tayo laging masaya 
+        may time na di tayo ok pero sa isa't isa parin 
+        tayo bumabalik, I hope we continue to
+        understand each other, support each other, and
+        choose to grow together, Mahal na mahal kita my baby.
+    </p>
+
+    <p>
+        Just like this bouquet, I hope our love continues
+        to bloom. Every flower represents a little reason
+        why I'm thankful to have you. I hope this simple
+        surprise reminds you that you are appreciated,
+        valued, and loved.
+    </p>
+
+    <p>
+        Here's to more memories, more laughter, more
+        adventures, and more months together.
+        I am looking forward to everything we have
+        yet to experience. 
+    </p>
+
+    <p>
+        Happy 2nd Monthsary again! I love you. ❤️
+    </p>
+
+    <p class="signature">
+        Always yours,<br>
+        Jerwin❤️
+    </p>
+
+</div>
+
+<!-- FLOWER MESSAGE POPUP -->
+
+<div class="popup" id="popup" onclick="closeOutside(event)">
+    <div class="popup-content">
+        <span class="close" onclick="closePopup()">&times;</span>
+        <h2 id="messageTitle"></h2>
+        <p id="messageText"></p>
+    </div>
+</div>
+
+<footer>
+    MAHAL NA MAHAL KITA. 💗
+</footer>
+
+<script>
+
+const messages = [
+    {
+        title: "🌹 A Flower of Love",
+        text: "If I could choose someone to spend my days with, I would still choose you. You make my world a little brighter just by being in it."
+    },
+    {
+        title: "🌸 A Flower of Happiness",
+        text: "Thank you for all the smiles and laughter. Even the simplest moments become special when I share them with you."
+    },
+    {
+        title: "💜 A Flower of Appreciation",
+        text: "I appreciate every little thing you do, even those things you think I don't notice. Please know that they mean a lot to me."
+    },
+    {
+        title: "💕 A Flower of Patience",
+        text: "We may have misunderstandings sometimes, but I hope we always find our way back to understanding each other. Let's keep growing together."
+    },
+    {
+        title: "🌻 A Flower of Memories",
+        text: "Every memory with you is something I want to keep. I look forward to making many more beautiful memories together."
+    },
+    {
+        title: "💗 A Flower Just for You",
+        text: "This last flower is a reminder that you are special to me. No matter how many flowers bloom, you will always have a special place in my heart."
+    }
+];
+
+function showMessage(index) {
+    document.getElementById("messageTitle").innerText =
+        messages[index].title;
+
+    document.getElementById("messageText").innerText =
+        messages[index].text;
+
+    document.getElementById("popup").style.display = "flex";
+}
+
+function closePopup() {
+    document.getElementById("popup").style.display = "none";
+}
+
+function closeOutside(event) {
+    if (event.target.id === "popup") {
+        closePopup();
+    }
+}
+
+</script>
+
+</body>
+</html>
